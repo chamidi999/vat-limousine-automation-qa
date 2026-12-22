@@ -68,3 +68,31 @@ Production safety safeguards must be implemented and verified before executing t
 ## Disclaimer
 
 This repository is intended for educational and QA portfolio purposes. It is not an official automation repository maintained by the application owner. Testing must remain within authorized boundaries.
+## Network Safety Implementation
+
+The initial automation framework operates in an isolated offline testing mode.
+
+The following safeguards are configured:
+
+- Offline browser context.
+- Default-deny HTTP request interception.
+- WebSocket connection blocking.
+- Service worker blocking.
+- Custom Playwright safety fixture.
+- Single-worker execution.
+- Disabled automatic retries.
+- Disabled automatic CI execution.
+
+Initial safety smoke tests use isolated HTML content and reserved invalid domains.
+
+These safeguards do not constitute a complete network security boundary. Direct API requests, custom browser contexts, Node.js networking, and other external communication mechanisms require separate controls.
+
+Live production form submissions remain prohibited. Authentication and booking workflows will be tested using isolated mocks or an authorized non-production environment.
+
+### Run Safety Tests
+
+`npx playwright test tests/safety/network-safety.spec.ts`
+
+### View Test Report
+
+`npx playwright show-report`
